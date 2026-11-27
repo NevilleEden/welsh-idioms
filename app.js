@@ -130,17 +130,17 @@
   let deck = [], pos = 0, flipped = false;
   const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   function buildDeck() {
-    const cat = $("#card-cat").value, north = $("#card-north").checked;
-    deck = shuffle(IDIOMS.filter((i) => (!cat || i.category === cat) && (!north || isNorth(i))));
+    const cat = $("#card-cat").value;
+    deck = shuffle(IDIOMS.filter((i) => !cat || i.category === cat));
     pos = 0; flipped = false;
-    store.set("cardCat", cat); store.set("cardNorth", north ? "1" : "");
+    store.set("cardCat", cat);
     renderCard();
   }
   function renderCard() {
     const el = $("#flash");
     if (!deck.length) {
       el.style.removeProperty("--cat");
-      el.innerHTML = `<div class="front"><p class="big en">Dim byd yma · Nothing here</p><p class="tap">No idioms match these filters.</p></div>`;
+      el.innerHTML = `<div class="front"><p class="big en">Dim byd yma · Nothing here</p><p class="tap">No idioms in this topic.</p></div>`;
       $("#deck-count").textContent = "";
       return;
     }
@@ -172,7 +172,7 @@
     else if (e.key === "ArrowLeft") move(-1);
     else if (e.key === " " || e.key === "Enter") { if (e.target.closest("button")) return; e.preventDefault(); flip(); }
   });
-  ["#card-cat", "#card-north"].forEach((s) => $(s).addEventListener("change", buildDeck));
+  $("#card-cat").addEventListener("change", buildDeck);
   $("#card-dir").addEventListener("change", () => { store.set("cardDir", $("#card-dir").value); flipped = false; renderCard(); });
 
   // ---------- Browse ----------
@@ -245,7 +245,6 @@
     const sel = $("#card-cat");
     d.meta.categories.forEach((k) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(k)}">${esc(catInfo(k).cy)} · ${esc(cap(k))}</option>`));
     sel.value = store.get("cardCat", "");
-    $("#card-north").checked = !!store.get("cardNorth", "");
     $("#card-dir").value = store.get("cardDir", "cy") || "cy";
     buildDeck(); renderBrowse(); renderAbout();
     showTab(location.hash.slice(1));
