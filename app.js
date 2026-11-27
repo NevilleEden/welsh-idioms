@@ -234,6 +234,14 @@
     $("#data-version").textContent = `Data version ${DATA.meta.version}, compiled ${DATA.meta.compiled}. ${IDIOMS.length} idioms, of which ${north} are labelled northern by a source. ${DATA.meta.attribution}`;
   }
 
+  // ---------- Version (written at build time by scripts/write-version.js) ----------
+  fetch("/version.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((v) => {
+    if (!v) return;
+    const when = new Date(v.built).toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    const commit = v.commit ? ` · <a href="https://github.com/NevilleEden/welsh-idioms/commit/${esc(v.commit)}" target="_blank" rel="noopener">${esc(v.commit)}</a>` : "";
+    $("#version").innerHTML = `Fersiwn · Version: built ${esc(when)}${commit} · data v${esc(v.data)}`;
+  }).catch(() => {});
+
   // ---------- Boot ----------
   fetch("/data/idioms.json").then((r) => r.json()).then((d) => {
     DATA = d; SOURCES = d.meta.sources; IDIOMS = d.idioms;

@@ -232,3 +232,4 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 16px 32px; }
 .toast.show { visibility: visible; }
 .play, .item .play, .detail .play { color: #fff; }
 .play.loading { color: var(--ink); }
+.foot .ver { margin-top: 4px; font-size: .72rem; opacity: .85; }

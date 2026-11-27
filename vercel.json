@@ -1,6 +1,29 @@
 {
-  "functions": { "api/speak.js": { "maxDuration": 30 } },
+  "buildCommand": "node scripts/write-version.js",
+  "outputDirectory": ".",
+  "functions": {
+    "api/speak.js": {
+      "maxDuration": 30
+    }
+  },
   "headers": [
-    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/version.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }
