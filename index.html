@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="cy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Idiomau Cymraeg · Welsh idioms</title>
+  <meta name="description" content="Welsh idioms, mostly northern, for learners: flashcards, browse by topic, search in Welsh or English, and hear each one spoken by techiaith's Welsh voices.">
+  <meta name="theme-color" content="#00a651">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Idiomau">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/icons/icon-192.png" alt="" width="44" height="44">
+      <div>
+        <h1>Idiomau Cymraeg</h1>
+        <p class="tagline">Welsh idioms, mostly from the North</p>
+      </div>
+    </div>
+    <label class="voice">
+      <span>Llais y Gogledd</span>
+      <select id="voice" aria-label="Northern voice">
+        <option value="benyw-gogledd-pro">Benyw · female</option>
+        <option value="gwryw-gogledd-pro">Gwryw · male</option>
+      </select>
+    </label>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="cards" class="t-cards"><span class="cy">Cardiau</span><span class="en">Flashcards</span></button>
+    <button role="tab" data-tab="browse" class="t-browse"><span class="cy">Pori</span><span class="en">Browse</span></button>
+    <button role="tab" data-tab="search" class="t-search"><span class="cy">Chwilio</span><span class="en">Search</span></button>
+    <button role="tab" data-tab="about" class="t-about"><span class="cy">Ynglŷn</span><span class="en">About</span></button>
+  </nav>
+
+  <main>
+    <!-- FLASHCARDS -->
+    <section id="tab-cards" class="panel" hidden>
+      <div class="controls">
+        <label>Pwnc · Topic
+          <select id="card-cat"><option value="">Popeth · All</option></select>
+        </label>
+        <label>Ochr flaen · Front
+          <select id="card-dir">
+            <option value="cy">Cymraeg first</option>
+            <option value="en">English first</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="card-north"> Only idioms a source labels as northern</label>
+      </div>
+      <p class="deck-count" id="deck-count"></p>
+      <div class="card-wrap">
+        <article class="flash" id="flash" tabindex="0" aria-live="polite"></article>
+      </div>
+      <div class="card-buttons">
+        <button class="btn ghost" id="prev">‹ Yn ôl</button>
+        <button class="btn yellow" id="flip">Dangos · Show</button>
+        <button class="btn green" id="next">Nesaf ›</button>
+      </div>
+    </section>
+
+    <!-- BROWSE -->
+    <section id="tab-browse" class="panel" hidden>
+      <div class="chips" id="cat-chips"></div>
+      <div id="browse-list" class="list"></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="tab-search" class="panel" hidden>
+      <input type="search" id="q" placeholder="Chwilio… try ‘glaw’, ‘cold’, ‘mwnci’" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search in Welsh or English">
+      <p class="hint" id="search-hint">Search Welsh or English. Accents don’t matter, so <em>gwel</em> finds <em>gwêl</em>. Welsh words can mutate, so if <em>mhen</em> finds nothing, try <em>pen</em>.</p>
+      <div id="search-list" class="list"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tab-about" class="panel prose" hidden>
+      <h2>What this is</h2>
+      <p>A small, growing collection of Welsh idioms for learners, with a lean towards northern Welsh. It is not commercial and it is not an authority: every entry says where its meaning came from and how sure we are.</p>
+
+      <h2>How to read the labels</h2>
+      <ul class="legend">
+        <li><span class="badge region-north">Gogledd · North</span> A cited source labels this idiom as northern (or Arfon).</li>
+        <li><span class="badge region-inferred">North (inferred)</span> Our guess from the grammar, not a source.</li>
+        <li><span class="badge region-south">De · South</span> A source labels it southern. Kept for contrast.</li>
+        <li><span class="badge region-none">Region unknown</span> No source we read says where it is used. That does not mean it is used everywhere.</li>
+        <li><span class="badge conf-high">Confidence: high</span> The meaning comes from a dictionary-type source, or several sources agree.</li>
+        <li><span class="badge conf-medium">Confidence: medium</span> One learner website, conflicting sources, or a meaning we inferred. The reason is shown on the card.</li>
+        <li><span class="badge constructed">Example written for this site</span> Every example sentence was written for this collection in northern forms. None is quoted from a source, and none has yet been checked by a native speaker.</li>
+      </ul>
+
+      <h2>Hear it spoken</h2>
+      <p>The audio is made on demand by the text-to-speech service of the <a href="https://techiaith.cymru/" target="_blank" rel="noopener">Uned Technolegau Iaith (Language Technologies Unit), Prifysgol Bangor University</a>, using its <a href="https://techiaith.cymru/speech/text-to-speech/index.html" target="_blank" rel="noopener">Welsh Piper voices</a> through the free <a href="https://api.techiaith.cymru/" target="_blank" rel="noopener">techiaith API</a>. Diolch o galon to the techiaith team. Synthetic voices make mistakes, especially with idioms and mutations, so treat the audio as a guide, not gospel.</p>
+
+      <h2>Sources and credits</h2>
+      <p>Meanings are drawn from the sources below and cited on every entry. Text from Wiktionary is used under its licence. The other sources are cited for facts only, and none of their wording is copied.</p>
+      <div id="sources-table"></div>
+
+      <h2>Licence</h2>
+      <p>Because some meanings come from <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> (via <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a>), the idiom data is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. You are welcome to reuse it under the same licence, with credit. <a href="/data/idioms.json" download>Download the data (JSON)</a>.</p>
+      <p class="small" id="data-version"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Lleisiau gan <a href="https://techiaith.cymru/" target="_blank" rel="noopener">techiaith, Prifysgol Bangor</a> · Includes material from <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="#about">Sources &amp; credits</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
