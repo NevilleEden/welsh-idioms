@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const url = `${API}?${new URLSearchParams({ text, speaker_id: voice, model: "piper-cy" })}`;
+  const url = `${API}?${new URLSearchParams({ text, speaker_id: voice, model: "cy" })}`;
   try {
     const r = await fetch(url, { headers: { Accept: "audio/wav" } });
     if (!r.ok) {
