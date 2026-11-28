@@ -14,6 +14,7 @@
     "trouble and messes":     { cy: "Helynt a llanast",      c: "#b5338a" },
     "effort and giving up":   { cy: "Ymdrech a rhoi'r gorau", c: "#1f6fd1" },
     "certainty":              { cy: "Sicrwydd",              c: "#c2571a" },
+    "other":                  { cy: "Arall",                 c: "#ff6f61" },
   };
   const catInfo = (k) => CATS[k] || { cy: k, c: "#0aa3b5" };
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
